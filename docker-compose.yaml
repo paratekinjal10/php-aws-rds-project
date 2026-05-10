@@ -1,0 +1,35 @@
+services:
+  app:
+    build: .
+    container_name: php-auth-app
+    ports:
+      - "8000:8000"
+    volumes:
+      - .:/app
+      - /app/vendor
+    depends_on:
+      - mysql
+    environment:
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_NAME: auth_system
+      DB_USER: auth_user
+      DB_PASSWORD: auth_password
+    command: php -S 0.0.0.0:8000
+
+  mysql:
+    image: mysql:8
+    container_name: mysql-auth
+    restart: always
+    environment:
+      MYSQL_DATABASE: auth_system
+      MYSQL_USER: auth_user
+      MYSQL_PASSWORD: auth_password
+      MYSQL_ROOT_PASSWORD: rootpassword
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+
+volumes:
+  mysql_data:
